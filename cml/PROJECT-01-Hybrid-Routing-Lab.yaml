@@ -1,0 +1,280 @@
+annotations: []
+smart_annotations: []
+nodes:
+- boot_disk_size: null
+  configuration:
+  - name: default
+    content: bridge1
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n0
+  image_definition: null
+  label: EXT-ISR-LINK1
+  node_definition: external_connector
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -480
+  y: 80
+  interfaces:
+  - id: i0
+    label: port
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: "!\n!\nversion 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\n!\nhostname R3-CML\n!\nboot-start-marker\nboot-end-marker\n!\n!\nno logging console\nenable secret <ENABLE_PASSWORD>\n!\nno aaa new-model\n!\n!\n!\nmmi polling-interval 60\nno mmi auto-configure\nno mmi pvc\nmmi snmp-timeout 180\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\nip cef\nno ipv6 cef\n!\nmultilink bundle-name authenticated\n!\n!\n!\n!\nusername netadmin privilege 1 secret <PASSWORD>\n!\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n description OSPF_ROUTER_ID\n ip address 10.255.1.4 255.255.255.255\n ip ospf 1 area 0\n!\ninterface GigabitEthernet0/0\n description TO_VCLIENT-01\n ip address 192.168.50.1 255.255.255.0\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/1\n description TO_R1-CML_GI0/2\n ip address 10.100.0.14 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/2\n description TO_R2-CML_GI0/2\n ip address 10.100.0.18 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/3\n description UNUSED\n no ip address\n shutdown\n duplex auto\n speed auto\n media-type rj45\n!\nrouter ospf 1\n router-id 10.255.1.4\n log-adjacency-changes detail\n auto-cost reference-bandwidth 1000\n passive-interface default\n no passive-interface GigabitEthernet0/1\n no passive-interface GigabitEthernet0/2\n maximum-paths 2\n!\nip forward-protocol nd\n!\n!\nno ip http server\nno ip http secure-server\n!\nipv6 ioam timestamp\n!\n!\n!\ncontrol-plane\n!\nbanner exec ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\nbanner incoming ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\nbanner login ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\n!\nline con 0\n exec-timeout 0 0\n logging synchronous\n login local\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n login\n transport input none\n!\nno scheduler allocate\n!\nend\n"
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n1
+  image_definition: null
+  label: R3-CML
+  node_definition: iosv
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -360
+  y: -200
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: GigabitEthernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: GigabitEthernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: GigabitEthernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: GigabitEthernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: "!\n!\nversion 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\n!\nhostname R1-CML\n!\nboot-start-marker\nboot-end-marker\n!\n!\nno logging console\nenable secret <ENABLE_PASSWORD>\n!\nno aaa new-model\n!\n!\n!\nmmi polling-interval 60\nno mmi auto-configure\nno mmi pvc\nmmi snmp-timeout 180\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\nip cef\nno ipv6 cef\n!\nmultilink bundle-name authenticated\n!\n!\n!\n!\nusername netadmin privilege 1 secret <PASSWORD>\n!\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n description OSPF_ROUTER_ID\n ip address 10.255.1.2 255.255.255.255\n ip ospf 1 area 0\n!\ninterface GigabitEthernet0/0\n description TO_ISR4331_GI0/0/0\n ip address 10.100.0.2 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/1\n description TO_R2-CML_GI0/1\n ip address 10.100.0.9 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/2\n description TO_R3-CML_GI0/1\n ip address 10.100.0.13 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/3\n description UNUSED\n no ip address\n shutdown\n duplex auto\n speed auto\n media-type rj45\n!\nrouter ospf 1\n router-id 10.255.1.2\n log-adjacency-changes detail\n auto-cost reference-bandwidth 1000\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n no passive-interface GigabitEthernet0/2\n maximum-paths 2\n!\nip forward-protocol nd\n!\n!\nno ip http server\nno ip http secure-server\n!\nipv6 ioam timestamp\n!\n!\n!\ncontrol-plane\n!\nbanner exec ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\nbanner incoming ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\nbanner login ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\n!\nline con 0\n exec-timeout 0 0\n logging synchronous\n login local\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n login\n transport input none\n!\nno scheduler allocate\n!\nend\n"
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n2
+  image_definition: null
+  label: R1-CML
+  node_definition: iosv
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -480
+  y: -40
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: GigabitEthernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: GigabitEthernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: GigabitEthernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: GigabitEthernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: default
+    content: bridge2
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n3
+  image_definition: null
+  label: EXT-ISR-LINK2
+  node_definition: external_connector
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -240
+  y: 80
+  interfaces:
+  - id: i0
+    label: port
+    mac_address: null
+    type: physical
+    slot: 0
+- boot_disk_size: null
+  configuration:
+  - name: ios_config.txt
+    content: "!\n!\nversion 15.9\nservice timestamps debug datetime msec\nservice timestamps log datetime msec\nno service password-encryption\n!\nhostname R2-CML\n!\nboot-start-marker\nboot-end-marker\n!\n!\nno logging console\nenable secret <ENABLE_PASSWORD>\n!\nno aaa new-model\n!\n!\n!\nmmi polling-interval 60\nno mmi auto-configure\nno mmi pvc\nmmi snmp-timeout 180\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nno ip domain lookup\nip cef\nno ipv6 cef\n!\nmultilink bundle-name authenticated\n!\n!\n!\n!\nusername netadmin privilege 1 secret <PASSWORD>\n!\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n description OSPF_ROUTER_ID\n ip address 10.255.1.3 255.255.255.255\n ip ospf 1 area 0\n!\ninterface GigabitEthernet0/0\n description TO_ISR4331_GI0/0/1\n ip address 10.100.0.6 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/1\n description TO_R1-CML_GI0/1\n ip address 10.100.0.10 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/2\n description TO_R3-CML_GI0/2\n ip address 10.100.0.17 255.255.255.252\n ip ospf network point-to-point\n ip ospf 1 area 0\n duplex auto\n speed auto\n media-type rj45\n!\ninterface GigabitEthernet0/3\n description UNUSED\n no ip address\n shutdown\n duplex auto\n speed auto\n media-type rj45\n!\nrouter ospf 1\n router-id 10.255.1.3\n log-adjacency-changes detail\n auto-cost reference-bandwidth 1000\n passive-interface default\n no passive-interface GigabitEthernet0/0\n no passive-interface GigabitEthernet0/1\n no passive-interface GigabitEthernet0/2\n maximum-paths 2\n!\nip forward-protocol nd\n!\n!\nno ip http server\nno ip http secure-server\n!\nipv6 ioam timestamp\n!\n!\n!\ncontrol-plane\n!\nbanner exec ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\nbanner incoming ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\nbanner login ^C\n**************************************************************************\n* IOSv is strictly limited to use for evaluation, demonstration and IOS  *\n* education. IOSv is provided as-is and is not supported by Cisco's      *\n* Technical Advisory Center. Any use or disclosure, in whole or in part, *\n* of the IOSv Software or Documentation to any third party for any       *\n* purposes is expressly prohibited except as otherwise authorized by     *\n* Cisco in writing.                                                      *\n**************************************************************************^C\n!\nline con 0\n exec-timeout 0 0\n logging synchronous\n login local\nline aux 0\nline vty 0 4\n exec-timeout 0 0\n login\n transport input none\n!\nno scheduler allocate\n!\nend\n"
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n4
+  image_definition: null
+  label: R2-CML
+  node_definition: iosv
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -240
+  y: -40
+  interfaces:
+  - id: i0
+    label: Loopback0
+    mac_address: null
+    type: loopback
+  - id: i1
+    label: GigabitEthernet0/0
+    mac_address: null
+    type: physical
+    slot: 0
+  - id: i2
+    label: GigabitEthernet0/1
+    mac_address: null
+    type: physical
+    slot: 1
+  - id: i3
+    label: GigabitEthernet0/2
+    mac_address: null
+    type: physical
+    slot: 2
+  - id: i4
+    label: GigabitEthernet0/3
+    mac_address: null
+    type: physical
+    slot: 3
+- boot_disk_size: null
+  configuration:
+  - name: node.cfg
+    content: "hostname vclient-01\necho 'vclient-01' > /etc/hostname\n\nUSERNAME=cisco\nPASSWORD='<PASSWORD>'\n\ncat > /etc/network/interfaces <<'EOF'\nauto lo\niface lo inet loopback\n\nauto eth0\niface eth0 inet static\n    address 192.168.50.10\n    netmask 255.255.255.0\n    gateway 192.168.50.1\nEOF\n\nip link set eth0 up\nip addr replace 192.168.50.10/24 dev eth0\n\nif ! ip route show default | grep -q 'via 192.168.50.1 dev eth0'; then\n    ip route replace default via 192.168.50.1 dev eth0 metric 1 onlink\nfi"
+  cpu_limit: null
+  cpus: null
+  data_volume: null
+  hide_links: false
+  id: n5
+  image_definition: null
+  label: vclient-01
+  node_definition: alpine
+  parameters: {}
+  priority: null
+  pyats:
+    username: null
+    password: null
+    enable_password: null
+  ram: null
+  tags: []
+  x: -560
+  y: -200
+  interfaces:
+  - id: i0
+    label: eth0
+    mac_address: null
+    type: physical
+    slot: 0
+links:
+- id: l0
+  n1: n2
+  n2: n0
+  i1: i1
+  i2: i0
+  conditioning: {}
+  label: R1-CML-GigabitEthernet0/0<->EXT-ISR-LINK1-port
+- id: l1
+  n1: n4
+  n2: n3
+  i1: i1
+  i2: i0
+  conditioning: {}
+  label: R2-CML-GigabitEthernet0/0<->EXT-ISR-LINK2-port
+- id: l2
+  n1: n2
+  n2: n4
+  i1: i2
+  i2: i2
+  conditioning: {}
+  label: R1-CML-GigabitEthernet0/1<->R2-CML-GigabitEthernet0/1
+- id: l3
+  n1: n2
+  n2: n1
+  i1: i3
+  i2: i2
+  conditioning: {}
+  label: R1-CML-GigabitEthernet0/2<->R3-CML-GigabitEthernet0/1
+- id: l4
+  n1: n4
+  n2: n1
+  i1: i3
+  i2: i3
+  conditioning: {}
+  label: R2-CML-GigabitEthernet0/2<->R3-CML-GigabitEthernet0/2
+- id: l5
+  n1: n5
+  n2: n1
+  i1: i0
+  i2: i1
+  conditioning: {}
+  label: vclient-01-eth0<->R3-CML-GigabitEthernet0/0
+lab:
+  description: ''
+  notes: ''
+  title: PROJECT-01-Hybrid-Routing-Lab
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1

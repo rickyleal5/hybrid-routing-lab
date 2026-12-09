@@ -1,0 +1,37 @@
+# Project 01 - Expected OSPF operational state
+# Reference for manual validation
+
+process: 1
+area: 0
+interface_cost: 1
+administrative_distance: 110
+
+neighbors:
+  - 10.255.1.2
+  - 10.255.1.3
+  - 10.255.1.5
+
+routers:
+  - 10.255.1.1
+  - 10.255.1.2
+  - 10.255.1.3
+  - 10.255.1.4
+  - 10.255.1.5
+
+transit_interfaces:
+  GigabitEthernet0/0/0: 10.100.0.1/30
+  GigabitEthernet0/0/1: 10.100.0.5/30
+  GigabitEthernet0/0/2: 10.20.20.1/30
+
+physical_network:
+  prefix: 192.168.30.0/24
+  next_hop: 10.20.20.2
+  interface: GigabitEthernet0/0/2
+  metric: 101
+
+virtual_network:
+  prefix: 192.168.50.0/24
+  metric: 3
+  next_hops:
+    - 10.100.0.2
+    - 10.100.0.6

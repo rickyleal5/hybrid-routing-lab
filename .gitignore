@@ -1,0 +1,36 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Private configurations and evidence
+backups/
+private/
+evidence/raw/
+
+# SSH keys and logs
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+session.log
+
+# Device backup archives
+*.bin
+*.tar.gz
+
+# Virtual machine and proprietary images
+*.iso
+*.qcow2
+*.vmdk
+*.ova
+*.ovf
+
+# Editor settings
+.vscode/
+.idea/
